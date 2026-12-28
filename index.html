@@ -193,7 +193,14 @@ document.getElementById('menu').addEventListener('click',()=>document.getElement
  };
  const say=text=>{message.textContent=text;};
  if(!window.supabase){say("Impossible de charger le service de connexion. Vérifie ta connexion Internet.");return;}
- if(SUPABASE_KEY==="sb_publishable_MV4UDaJK8cf-E8zd9lsBHQ_SzpWreGA"){say("Configuration incomplète : ajoute la clé publique Supabase.");return;}
+ 
+const SUPABASE_KEY="sb_publishable_MV4UDaJK8cf-E8zd9lsBHQ_SzpWreGA";
+
+if(SUPABASE_KEY==="COLLE_ICI_TA_PUBLISHABLE_KEY"){
+  say("Configuration incomplète : ajoute la clé publique Supabase.");
+  return;
+}
+
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
  let recovery=false;
 
