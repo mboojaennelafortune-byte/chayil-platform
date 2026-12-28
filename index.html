@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111a35">
 <title>CHAYIL — Life & Wisdom Planner</title>
-
 <style>
 :root{
 --ink:#151b32;--navy:#111a35;--navy2:#202d50;
@@ -14,12 +13,13 @@
 --coral:#f07868;--paper:#f4f6fb;--white:#fff;
 --muted:#78829a;--line:#e8ebf3;
 --shadow:0 10px 30px rgba(25,35,70,.08);
---radius:20px;
+--radius:20px
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
 font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer;border:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
 .app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
 .sidebar{background:linear-gradient(165deg,var(--navy),#202b4c 75%,#26345b);
 color:white;padding:25px 16px;display:flex;flex-direction:column;gap:22px}
@@ -34,39 +34,39 @@ display:grid;place-items:center;font-size:23px;font-weight:800;margin-bottom:10p
 padding:11px 13px;border-radius:12px;display:flex;gap:12px;align-items:center}
 .nav button.active,.nav button:hover{background:linear-gradient(100deg,var(--blue),#5a69dd);color:white}
 .nav .ico{width:20px;text-align:center;font-size:17px}
-.nav small{color:#8f9dbd;margin:14px 12px 5px;text-transform:uppercase;letter-spacing:1.3px;font-size:10px}
-.sidebar-foot{margin-top:auto;padding:15px 12px;color:#aab6d3;font-size:12px;border-top:1px solid #ffffff24}
+.nav small{color:#8f9dbd;margin:14px 12px 5px;text-transform:uppercase;
+letter-spacing:1.3px;font-size:10px}
+.sidebar-foot{margin-top:auto;padding:15px 12px;color:#aab6d3;
+font-size:12px;border-top:1px solid #ffffff24}
 main{min-width:0}
 .topbar{height:76px;background:#fff;display:flex;align-items:center;
 justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line);
 gap:15px;position:sticky;top:0;z-index:4}
 .search{max-width:480px;flex:1;background:#f4f6fb;border:1px solid var(--line);
 border-radius:14px;padding:11px 15px;color:#8a93a8}
-.top-actions{display:flex;align-items:center;gap:18px}
-.pill{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:white;color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.pill{border:1px solid var(--line);border-radius:12px;padding:9px 12px;
+background:white;color:var(--ink)}
 .avatar{width:38px;height:38px;border-radius:50%;
 background:linear-gradient(135deg,var(--teal),var(--blue));
 display:grid;place-items:center;color:white;font-weight:700}
 .content{padding:26px 30px 42px;max-width:1600px;margin:auto}
 .hero{background:linear-gradient(110deg,#172344,#263d70 58%,#3e4e9b);
 border-radius:24px;padding:30px 34px;color:white;display:flex;
-align-items:center;justify-content:space-between;gap:20px;position:relative;
-overflow:hidden;box-shadow:var(--shadow)}
-.hero:after{content:"";position:absolute;width:340px;height:340px;
-border:1px solid #ffffff25;border-radius:50%;right:12%;top:-180px;
-box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+align-items:center;justify-content:space-between;gap:20px;
+position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .hero-copy{position:relative;z-index:1}
-.eyebrow{color:#9fbaff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
+.eyebrow{color:#9fbaff;text-transform:uppercase;letter-spacing:2px;
+font-size:11px;font-weight:700}
 .hero h2{font-size:clamp(25px,3vw,37px);line-height:1.12;margin:9px 0}
 .hero p{color:#d8e1f7;margin:0 0 18px}
 .primary{background:linear-gradient(100deg,var(--blue),#6d63e8);
-color:white;padding:12px 18px;border-radius:12px;font-weight:700;
-box-shadow:0 7px 18px #111a3540}
-.hero-art{width:180px;height:150px;border-radius:26px;
-background:linear-gradient(145deg,#3678f6,#12a99a);display:grid;
-place-items:center;font-size:64px;transform:rotate(4deg);
-box-shadow:0 15px 35px #0003;position:relative;z-index:1}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}
+color:white;padding:12px 18px;border-radius:12px;font-weight:700}
+.hero-art{width:150px;height:130px;border-radius:26px;
+background:linear-gradient(145deg,#3678f6,#12a99a);
+display:grid;place-items:center;font-size:60px;flex:none}
+.section-head{display:flex;justify-content:space-between;
+align-items:center;margin:25px 0 13px}
 .section-head h3{margin:0;font-size:18px}
 .muted{color:var(--muted);font-size:12px}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
@@ -83,15 +83,18 @@ place-items:center;font-size:19px;color:white;flex:none}
 .stat strong{display:block;font-size:21px;line-height:1.2}
 .stat span{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:1.05fr 1.2fr 1.05fr;gap:15px}
-.card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card-title{display:flex;justify-content:space-between;
+align-items:center;margin-bottom:14px}
 .card-title h3{font-size:15px;margin:0}
 .link{background:none;color:var(--blue);font-size:12px;font-weight:700}
 .progress-row{display:flex;align-items:center;gap:12px;margin:13px 0}
 .progress-label{width:95px;font-size:12px;color:#4f5870}
 .bar{height:9px;border-radius:10px;background:#edf0f7;flex:1;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.bar i{display:block;height:100%;border-radius:10px;
+background:linear-gradient(90deg,var(--blue),var(--teal))}
 .pct{font-size:11px;color:var(--muted);width:30px;text-align:right}
-.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calendar-head{display:flex;justify-content:space-between;
+align-items:center;margin-bottom:12px}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
 .calendar span{padding:7px 2px;font-size:11px;color:#59627a}
 .calendar .day{border-radius:9px;color:var(--ink);font-size:12px}
@@ -100,8 +103,10 @@ place-items:center;font-size:19px;color:white;flex:none}
 .task{display:flex;align-items:center;gap:10px;padding:10px 0;
 border-bottom:1px solid var(--line);font-size:12px}
 .task:last-child{border:0}
-.check{width:18px;height:18px;border:1.5px solid #c8cfdd;border-radius:6px;flex:none}
-.tag{margin-left:auto;padding:4px 7px;border-radius:7px;background:#fff0ed;color:#d66555;font-size:10px;white-space:nowrap}
+.check{width:18px;height:18px;border:1.5px solid #c8cfdd;
+border-radius:6px;flex:none}
+.tag{margin-left:auto;padding:4px 7px;border-radius:7px;
+background:#fff0ed;color:#d66555;font-size:10px;white-space:nowrap}
 .tag.blue{background:#edf3ff;color:#356bd1}
 .assistant{background:linear-gradient(145deg,#102c43,#145b67);color:white}
 .assistant .muted{color:#b7d5db}
@@ -109,17 +114,25 @@ border-bottom:1px solid var(--line);font-size:12px}
 background:linear-gradient(135deg,#20b5a7,#4d8ef5);
 display:grid;place-items:center;font-size:31px;margin:6px 0 12px}
 .assistant p{font-size:13px;color:#e1f3f2}
-.assistant button{background:white;color:#13515a;border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}
-.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:15px}
+.assistant button{background:white;color:#13515a;border-radius:10px;
+padding:9px 12px;font-weight:700;font-size:12px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;
+gap:15px;margin-top:15px}
 .habit{display:flex;justify-content:space-between;gap:8px}
 .ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
-background:conic-gradient(var(--teal) 0 82%,#edf0f6 82%);position:relative;font-weight:800;font-size:12px}
+background:conic-gradient(var(--teal) 0 82%,#edf0f6 82%);
+position:relative;font-weight:800;font-size:12px}
 .ring:before{content:"";position:absolute;inset:7px;background:white;border-radius:50%}
 .ring span{position:relative}
 .activity{font-size:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .activity:last-child{border:0}
 .footer-note{text-align:center;color:#98a0b2;font-size:11px;padding:25px}
 .mobile-menu{display:none;background:none;font-size:22px;color:var(--navy)}
+.password-field{display:flex;align-items:center;gap:6px;width:100%}
+.password-field input{flex:1;min-width:0}
+.password-toggle{width:auto!important;flex:none;padding:12px!important;
+margin:7px 0!important;background:#edf2ff!important;color:#3159ad!important;
+font-size:12px!important}
 @media(max-width:1100px){
 .stats{grid-template-columns:repeat(3,1fr)}
 .grid{grid-template-columns:1fr 1fr}
@@ -134,7 +147,7 @@ background:conic-gradient(var(--teal) 0 82%,#edf0f6 82%);position:relative;font-
 .topbar{height:62px;padding:0 14px}
 .mobile-menu{display:block}
 .search{font-size:12px;padding:9px}
-.top-actions{gap:8px}
+.top-actions{gap:7px}
 .top-actions .pill{display:none}
 .content{padding:15px 13px 30px}
 .hero{padding:23px 20px;min-height:205px}
@@ -182,7 +195,6 @@ background:conic-gradient(var(--teal) 0 82%,#edf0f6 82%);position:relative;font-
 </nav>
 <div class="sidebar-foot">Organiser sa vie avec sagesse,<br>vivre avec intention.</div>
 </aside>
-
 <main>
 <header class="topbar">
 <button class="mobile-menu" id="menu">☰</button>
@@ -190,27 +202,24 @@ background:conic-gradient(var(--teal) 0 82%,#edf0f6 82%);position:relative;font-
 <div class="top-actions">
 <button class="pill">FR⌄</button>
 <button class="pill">♧ 3</button>
-<div class="avatar">JL</div>
-<strong style="font-size:13px">Mon espace⌄</strong>
+<div class="avatar">CH</div>
+<strong style="font-size:13px">Mon espace</strong>
 </div>
 </header>
-
 <div class="content">
 <section class="hero">
 <div class="hero-copy">
 <div class="eyebrow">Life & Wisdom Planner</div>
 <h2>Bienvenue dans ton espace CHAYIL.</h2>
 <p>Organise tes priorités, fais grandir tes projets et avance avec intention.</p>
-<button class="primary" onclick="notice('Ton parcours de bienvenue arrive bientôt.')">Commencer mon parcours&nbsp; →</button>
+<button class="primary" onclick="notice('Ton parcours de bienvenue arrive bientôt.')">Commencer mon parcours →</button>
 </div>
 <div class="hero-art">✦</div>
 </section>
-
 <div class="section-head">
 <h3>Mon aperçu</h3>
 <span class="muted" id="today-date"></span>
 </div>
-
 <section class="stats">
 <div class="card stat"><div class="bubble b-blue">▦</div><div><strong>5</strong><span>Événements à venir</span></div></div>
 <div class="card stat"><div class="bubble b-teal">✓</div><div><strong>7</strong><span>Tâches en cours</span></div></div>
@@ -218,12 +227,10 @@ background:conic-gradient(var(--teal) 0 82%,#edf0f6 82%);position:relative;font-
 <div class="card stat"><div class="bubble b-coral">◉</div><div><strong>125 000</strong><span>FCFA · Revenus du mois</span></div></div>
 <div class="card stat"><div class="bubble b-navy">♧</div><div><strong>12</strong><span>Activités récentes</span></div></div>
 </section>
-
 <div class="section-head">
 <h3>Mon espace au quotidien</h3>
 <span class="muted">Vue d'ensemble</span>
 </div>
-
 <section class="grid">
 <div class="card">
 <div class="card-title"><h3>Ma progression</h3><button class="link" onclick="notice('Détails de progression')">Détails →</button></div>
@@ -236,7 +243,11 @@ background:conic-gradient(var(--teal) 0 82%,#edf0f6 82%);position:relative;font-
 
 <div class="card">
 <div class="card-title"><h3>Mon calendrier</h3><button class="link" onclick="notice('Calendrier complet')">Voir tout →</button></div>
-<div class="calendar-head"><button class="link">‹</button><strong id="calendar-title"></strong><button class="link">›</button></div>
+<div class="calendar-head">
+<button class="link" id="calendar-prev">‹</button>
+<strong id="calendar-title"></strong>
+<button class="link" id="calendar-next">›</button>
+</div>
 <div class="calendar" id="calendar"></div>
 </div>
 
@@ -317,7 +328,6 @@ color:white;font-weight:700;font-size:14px;cursor:pointer
 
 <div id="chayil-auth-gate">
 <div id="chayil-auth-card">
-
 <div style="text-align:center;margin-bottom:22px">
 <div style="font-size:35px;color:#3678f6">✦</div>
 <h2>CHAYIL</h2>
@@ -329,7 +339,10 @@ color:white;font-weight:700;font-size:14px;cursor:pointer
 <p>Connecte-toi à ton espace personnel.</p>
 <form id="chayil-login-form">
 <input id="chayil-login-email" type="email" placeholder="Adresse e-mail" required>
+<div class="password-field">
 <input id="chayil-login-password" type="password" placeholder="Mot de passe" required>
+<button type="button" class="password-toggle" data-target="chayil-login-password">Afficher</button>
+</div>
 <button type="submit">Me connecter</button>
 </form>
 <button class="secondary" id="chayil-google">Continuer avec Google</button>
@@ -343,7 +356,10 @@ color:white;font-weight:700;font-size:14px;cursor:pointer
 <form id="chayil-signup-form">
 <input id="chayil-name" type="text" placeholder="Ton nom" required>
 <input id="chayil-signup-email" type="email" placeholder="Adresse e-mail" required>
+<div class="password-field">
 <input id="chayil-signup-password" type="password" placeholder="Mot de passe (8 caractères minimum)" minlength="8" required>
+<button type="button" class="password-toggle" data-target="chayil-signup-password">Afficher</button>
+</div>
 <button type="submit">Créer mon compte</button>
 </form>
 <button class="secondary" id="chayil-back-login">J'ai déjà un compte</button>
@@ -362,7 +378,10 @@ color:white;font-weight:700;font-size:14px;cursor:pointer
 <div id="chayil-new-password-view" hidden>
 <h2>Nouveau mot de passe</h2>
 <form id="chayil-new-password-form">
+<div class="password-field">
 <input id="chayil-new-password" type="password" minlength="8" placeholder="Nouveau mot de passe" required>
+<button type="button" class="password-toggle" data-target="chayil-new-password">Afficher</button>
+</div>
 <button type="submit">Enregistrer</button>
 </form>
 </div>
@@ -377,30 +396,45 @@ color:white;font-weight:700;font-size:14px;cursor:pointer
 <script>
 (async function(){
 
+"use strict";
+
 /* CONFIGURATION SUPABASE */
 const SUPABASE_URL="https://gczjxvsplhwsllwjmshc.supabase.co";
 const SUPABASE_KEY="sb_publishable_MV4UDaJK8cf-E8zd9lsBHQ_SzpWreGA";
 
-/* Éléments de connexion */
+/* ÉLÉMENTS */
 const gate=document.getElementById("chayil-auth-gate");
 const message=document.getElementById("chayil-auth-message");
 
 const views=["login","signup","reset","new-password"];
 
-const showView=name=>{
-views.forEach(v=>{
-document.getElementById("chayil-"+v+"-view").hidden=v!==name;
-});
-message.textContent="";
-};
-
-const say=text=>{
+function say(text){
 message.textContent=text;
-};
+}
 
-/* Vérification */
+function showView(name){
+views.forEach(v=>{
+const element=document.getElementById("chayil-"+v+"-view");
+if(element)element.hidden=v!==name;
+});
+say("");
+}
+
+/* AFFICHER OU MASQUER LES MOTS DE PASSE */
+document.querySelectorAll(".password-toggle").forEach(button=>{
+button.addEventListener("click",()=>{
+const input=document.getElementById(button.dataset.target);
+if(!input)return;
+const visible=input.type==="password";
+input.type=visible?"text":"password";
+button.textContent=visible?"Masquer":"Afficher";
+button.setAttribute("aria-label",visible?"Masquer le mot de passe":"Afficher le mot de passe");
+});
+});
+
+/* VÉRIFIER SUPABASE */
 if(!window.supabase){
-say("Impossible de charger le service de connexion. Vérifie ta connexion Internet.");
+say("Le service de connexion ne se charge pas. Vérifie ta connexion Internet.");
 return;
 }
 
@@ -409,33 +443,23 @@ say("Configuration incomplète : ajoute la clé publique Supabase.");
 return;
 }
 
-/* Création du client Supabase */
+/* CRÉER LE CLIENT */
 const client=window.supabase.createClient(
 SUPABASE_URL,
-SUPABASE_KEY
+SUPABASE_KEY,
+{
+auth:{
+persistSession:true,
+autoRefreshToken:true,
+detectSessionInUrl:true
+}
+}
 );
 
-/* Ouvrir l'espace personnel */
+/* OUVRIR L'ESPACE UTILISATEUR */
 function enterApp(user){
 
 gate.style.display="none";
-
-let logout=document.getElementById("chayil-logout");
-
-if(!logout){
-
-logout=document.createElement("button");
-logout.id="chayil-logout";
-logout.textContent="Déconnexion";
-
-document.querySelector(".top-actions")?.appendChild(logout);
-
-logout.addEventListener("click",async()=>{
-const {error}=await client.auth.signOut();
-if(error)alert(error.message);
-});
-
-}
 
 const name=
 user.user_metadata?.full_name||
@@ -449,64 +473,95 @@ if(avatar){
 avatar.textContent=name.trim().slice(0,2).toUpperCase();
 }
 
+let logout=document.getElementById("chayil-logout");
+
+if(!logout){
+logout=document.createElement("button");
+logout.id="chayil-logout";
+logout.textContent="Déconnexion";
+logout.type="button";
+
+document.querySelector(".top-actions")?.appendChild(logout);
+
+logout.addEventListener("click",async()=>{
+logout.disabled=true;
+const {error}=await client.auth.signOut();
+logout.disabled=false;
+if(error)alert("Erreur de déconnexion : "+error.message);
+});
 }
 
-/* Navigation des formulaires */
-document.getElementById("chayil-show-signup").onclick=()=>showView("signup");
-document.getElementById("chayil-back-login").onclick=()=>showView("login");
-document.getElementById("chayil-show-reset").onclick=()=>showView("reset");
-document.getElementById("chayil-reset-back").onclick=()=>showView("login");
+}
 
-/* CONNEXION E-MAIL */
+/* NAVIGATION DES FORMULAIRES */
+document.getElementById("chayil-show-signup").onclick=()=>{
+showView("signup");
+};
+
+document.getElementById("chayil-back-login").onclick=()=>{
+showView("login");
+};
+
+document.getElementById("chayil-show-reset").onclick=()=>{
+showView("reset");
+};
+
+document.getElementById("chayil-reset-back").onclick=()=>{
+showView("login");
+};
+
+/* CONNEXION PAR E-MAIL */
 document.getElementById("chayil-login-form").onsubmit=async e=>{
 
 e.preventDefault();
 say("Connexion en cours...");
 
+const email=document.getElementById("chayil-login-email").value.trim();
+const password=document.getElementById("chayil-login-password").value;
+
 const {error}=await client.auth.signInWithPassword({
-
-email:document.getElementById("chayil-login-email").value.trim(),
-
-password:document.getElementById("chayil-login-password").value
-
+email,
+password
 });
 
 if(error){
-say(error.message);
+say("Connexion impossible : "+error.message);
 }
 
 };
 
-/* CRÉATION DE COMPTE */
+/* INSCRIPTION SANS CONFIRMATION OBLIGATOIRE */
 document.getElementById("chayil-signup-form").onsubmit=async e=>{
 
 e.preventDefault();
-say("Création du compte...");
+say("Création de ton compte...");
+
+const name=document.getElementById("chayil-name").value.trim();
+const email=document.getElementById("chayil-signup-email").value.trim();
+const password=document.getElementById("chayil-signup-password").value;
 
 const {data,error}=await client.auth.signUp({
 
-email:document.getElementById("chayil-signup-email").value.trim(),
-
-password:document.getElementById("chayil-signup-password").value,
+email,
+password,
 
 options:{
 data:{
-full_name:document.getElementById("chayil-name").value.trim()
-},
-emailRedirectTo:window.location.origin
+full_name:name
+}
 }
 
 });
 
 if(error){
-say(error.message);
+say("Création impossible : "+error.message);
 return;
 }
 
 if(data.session){
 enterApp(data.session.user);
 }else{
-say("Compte créé ! Consulte ta boîte e-mail pour confirmer ton adresse avant de te connecter.");
+say("Compte créé. Si la confirmation e-mail est encore activée dans Supabase, désactive-la dans les paramètres d'authentification avant de réessayer.");
 }
 
 };
@@ -514,7 +569,7 @@ say("Compte créé ! Consulte ta boîte e-mail pour confirmer ton adresse avant 
 /* CONNEXION GOOGLE */
 document.getElementById("chayil-google").onclick=async()=>{
 
-say("Ouverture de Google...");
+say("Connexion avec Google...");
 
 const {error}=await client.auth.signInWithOAuth({
 
@@ -527,55 +582,53 @@ redirectTo:window.location.origin
 });
 
 if(error){
-say(error.message);
+say("Connexion Google impossible : "+error.message);
 }
 
 };
 
-/* MOT DE PASSE OUBLIÉ */
+/* RÉINITIALISATION DU MOT DE PASSE */
 document.getElementById("chayil-reset-form").onsubmit=async e=>{
 
 e.preventDefault();
-say("Envoi du lien...");
+say("Envoi de la demande...");
 
 const email=document.getElementById("chayil-reset-email").value.trim();
 
 const {error}=await client.auth.resetPasswordForEmail(email,{
-
 redirectTo:window.location.origin
-
-});
-
-say(
-error
-?error.message
-:"Si cette adresse correspond à un compte, un lien de réinitialisation sera envoyé."
-);
-
-};
-
-/* NOUVEAU MOT DE PASSE */
-document.getElementById("chayil-new-password-form").onsubmit=async e=>{
-
-e.preventDefault();
-say("Mise à jour...");
-
-const {error}=await client.auth.updateUser({
-
-password:document.getElementById("chayil-new-password").value
-
 });
 
 if(error){
 say(error.message);
-return;
+}else{
+say("Si cette adresse correspond à un compte, un lien de réinitialisation sera envoyé.");
 }
-
-say("Mot de passe modifié. Tu es connecté.");
 
 };
 
-/* SURVEILLER LA SESSION */
+/* ENREGISTRER LE NOUVEAU MOT DE PASSE */
+document.getElementById("chayil-new-password-form").onsubmit=async e=>{
+
+e.preventDefault();
+say("Mise à jour du mot de passe...");
+
+const password=document.getElementById("chayil-new-password").value;
+
+const {error}=await client.auth.updateUser({
+password
+});
+
+if(error){
+say("Impossible de modifier le mot de passe : "+error.message);
+return;
+}
+
+say("Ton mot de passe a été modifié avec succès.");
+
+};
+
+/* SURVEILLANCE DE LA SESSION */
 client.auth.onAuthStateChange((event,session)=>{
 
 if(event==="PASSWORD_RECOVERY"){
@@ -593,7 +646,7 @@ showView("login");
 
 });
 
-/* RESTAURER LA SESSION */
+/* RESTAURER UNE SESSION EXISTANTE */
 const {data,error}=await client.auth.getSession();
 
 if(error){
@@ -602,81 +655,112 @@ say(error.message);
 enterApp(data.session.user);
 }else{
 gate.style.display="grid";
+showView("login");
 }
 
-})();
+})().catch(error=>{
+console.error("Erreur CHAYIL :",error);
+const message=document.getElementById("chayil-auth-message");
+if(message)message.textContent="Une erreur technique est survenue. Réessaie ou contacte l'assistance.";
+});
 
-/* CALENDRIER ET DATE */
-function notice(msg){
-alert(msg);
+/* NOTIFICATIONS DE DÉMONSTRATION */
+function notice(text){
+alert(text);
 }
 
-const now=new Date();
+/* DATE DU JOUR */
+const dateElement=document.getElementById("today-date");
 
-document.getElementById("today-date").textContent=
-new Intl.DateTimeFormat("fr-FR",{
+if(dateElement){
+dateElement.textContent=new Intl.DateTimeFormat("fr-FR",{
 weekday:"long",
 day:"numeric",
 month:"long",
 year:"numeric"
-}).format(now);
+}).format(new Date());
+}
 
-const cal=document.getElementById("calendar");
+/* CALENDRIER */
+const calendar=document.getElementById("calendar");
+const calendarTitle=document.getElementById("calendar-title");
 
-const monthNames=[
-"Janvier","Février","Mars","Avril","Mai","Juin",
-"Juillet","Août","Septembre","Octobre","Novembre","Décembre"
-];
+let calendarDate=new Date();
 
-const year=now.getFullYear();
-const month=now.getMonth();
+function renderCalendar(){
 
-document.getElementById("calendar-title").textContent=
-monthNames[month]+" "+year;
+if(!calendar||!calendarTitle)return;
 
-["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].forEach(x=>{
-let e=document.createElement("span");
-e.textContent=x;
-e.style.fontWeight="700";
-cal.appendChild(e);
+calendar.innerHTML="";
+
+const year=calendarDate.getFullYear();
+const month=calendarDate.getMonth();
+
+calendarTitle.textContent=new Intl.DateTimeFormat("fr-FR",{
+month:"long",
+year:"numeric"
+}).format(calendarDate);
+
+["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].forEach(day=>{
+const el=document.createElement("span");
+el.textContent=day;
+el.style.fontWeight="700";
+calendar.appendChild(el);
 });
 
 const firstDay=(new Date(year,month,1).getDay()+6)%7;
-const daysInMonth=new Date(year,month+1,0).getDate();
+const totalDays=new Date(year,month+1,0).getDate();
+const today=new Date();
 
 for(let i=0;i<firstDay;i++){
-let e=document.createElement("span");
-cal.appendChild(e);
+calendar.appendChild(document.createElement("span"));
 }
 
-for(let i=1;i<=daysInMonth;i++){
+for(let day=1;day<=totalDays;day++){
 
-let e=document.createElement("span");
+const el=document.createElement("span");
+el.className="day";
+el.textContent=day;
 
-e.className="day"+(i===now.getDate()?" today":"");
-e.textContent=i;
-
-if([3,10,16,22].includes(i)){
-e.classList.add("event");
+if(
+day===today.getDate()&&
+month===today.getMonth()&&
+year===today.getFullYear()
+){
+el.classList.add("today");
 }
 
-cal.appendChild(e);
+calendar.appendChild(el);
 
 }
 
-/* MENU MOBILE */
-document.querySelectorAll("#nav button").forEach(b=>{
+}
 
-b.addEventListener("click",()=>{
+renderCalendar();
 
-document.querySelectorAll("#nav button").forEach(x=>{
-x.classList.remove("active");
+document.getElementById("calendar-prev")?.addEventListener("click",()=>{
+calendarDate.setMonth(calendarDate.getMonth()-1);
+renderCalendar();
 });
 
-b.classList.add("active");
+document.getElementById("calendar-next")?.addEventListener("click",()=>{
+calendarDate.setMonth(calendarDate.getMonth()+1);
+renderCalendar();
+});
 
-if(b.dataset.name!=="Accueil"){
-notice("Espace « "+b.dataset.name+" » : écran de démonstration. Les fonctionnalités seront développées progressivement.");
+/* MENU MOBILE */
+document.querySelectorAll("#nav button").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+document.querySelectorAll("#nav button").forEach(item=>{
+item.classList.remove("active");
+});
+
+button.classList.add("active");
+
+if(button.dataset.name!=="Accueil"){
+notice("L'espace « "+button.dataset.name+" » sera développé progressivement.");
 }
 
 if(window.innerWidth<=720){
@@ -687,7 +771,7 @@ document.getElementById("sidebar").classList.remove("open");
 
 });
 
-document.getElementById("menu").addEventListener("click",()=>{
+document.getElementById("menu")?.addEventListener("click",()=>{
 document.getElementById("sidebar").classList.toggle("open");
 });
 
