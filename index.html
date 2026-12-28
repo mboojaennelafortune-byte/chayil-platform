@@ -1,0 +1,113 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111a35">
+<title>CHAYIL — Life & Wisdom Planner</title>
+<style>
+:root{
+ --ink:#151b32;--navy:#111a35;--navy2:#202d50;--blue:#3678f6;--teal:#12a99a;
+ --violet:#7655d9;--coral:#f07868;--paper:#f4f6fb;--white:#fff;
+ --muted:#78829a;--line:#e8ebf3;--shadow:0 10px 30px rgba(25,35,70,.08);
+ --radius:20px;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+.sidebar{background:linear-gradient(165deg,var(--navy),#202b4c 75%,#26345b);color:white;padding:25px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{padding:8px 12px 20px;border-bottom:1px solid #ffffff24}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-size:23px;font-weight:800;margin-bottom:10px}.brand h1{font-size:23px;letter-spacing:2px;margin:0}.brand p{margin:2px 0 0;color:#b9c5e4;font-size:11px;letter-spacing:1.4px}
+.nav{display:grid;gap:5px}.nav button{color:#c9d2e8;background:transparent;text-align:left;padding:11px 13px;border-radius:12px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:linear-gradient(100deg,var(--blue),#5a69dd);color:white}.nav .ico{width:20px;text-align:center;font-size:17px}.nav small{color:#8f9dbd;margin:14px 12px 5px;text-transform:uppercase;letter-spacing:1.3px;font-size:10px}
+.sidebar-foot{margin-top:auto;padding:15px 12px;color:#aab6d3;font-size:12px;border-top:1px solid #ffffff24}
+main{min-width:0}.topbar{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line);gap:15px;position:sticky;top:0;z-index:4}
+.search{max-width:480px;flex:1;background:#f4f6fb;border:1px solid var(--line);border-radius:14px;padding:11px 15px;color:#8a93a8}.top-actions{display:flex;align-items:center;gap:18px}.pill{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:white;color:var(--ink)}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:white;font-weight:700}
+.content{padding:26px 30px 42px;max-width:1600px;margin:auto}
+.hero{background:linear-gradient(110deg,#172344,#263d70 58%,#3e4e9b);border-radius:24px;padding:30px 34px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff25;border-radius:50%;right:12%;top:-180px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.hero-copy{position:relative;z-index:1}.eyebrow{color:#9fbaff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.hero h2{font-size:clamp(25px,3vw,37px);line-height:1.12;margin:9px 0}.hero p{color:#d8e1f7;margin:0 0 18px}.primary{background:linear-gradient(100deg,var(--blue),#6d63e8);color:white;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 7px 18px #111a3540}.hero-art{width:180px;height:150px;border-radius:26px;background:linear-gradient(145deg,#3678f6,#12a99a);display:grid;place-items:center;font-size:64px;transform:rotate(4deg);box-shadow:0 15px 35px #0003;position:relative;z-index:1}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-head h3{margin:0;font-size:18px}.muted{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:17px;min-width:0}.stat{display:flex;align-items:center;gap:12px}.bubble{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:19px;color:white;flex:none}.b-blue{background:linear-gradient(135deg,#3678f6,#5d8eff)}.b-teal{background:linear-gradient(135deg,#0da796,#48c4ad)}.b-violet{background:linear-gradient(135deg,#7655d9,#a184f0)}.b-coral{background:linear-gradient(135deg,#ed7968,#f5a08f)}.b-navy{background:linear-gradient(135deg,#202d50,#465a8d)}.stat strong{display:block;font-size:21px;line-height:1.2}.stat span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1.05fr 1.2fr 1.05fr;gap:15px}.card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.card-title h3{font-size:15px;margin:0}.link{background:none;color:var(--blue);font-size:12px;font-weight:700}
+.progress-row{display:flex;align-items:center;gap:12px;margin:13px 0}.progress-label{width:95px;font-size:12px;color:#4f5870}.bar{height:9px;border-radius:10px;background:#edf0f7;flex:1;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--teal))}.pct{font-size:11px;color:var(--muted);width:30px;text-align:right}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calendar span{padding:7px 2px;font-size:11px;color:#59627a}.calendar .day{border-radius:9px;color:var(--ink);font-size:12px}.calendar .today{background:var(--blue);color:white;font-weight:800}.calendar .event{background:#e9f0ff;color:#245bc3}
+.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.task:last-child{border:0}.check{width:18px;height:18px;border:1.5px solid #c8cfdd;border-radius:6px;flex:none}.tag{margin-left:auto;padding:4px 7px;border-radius:7px;background:#fff0ed;color:#d66555;font-size:10px;white-space:nowrap}.tag.blue{background:#edf3ff;color:#356bd1}.assistant{background:linear-gradient(145deg,#102c43,#145b67);color:white}.assistant .muted{color:#b7d5db}.assistant-bot{width:65px;height:65px;border-radius:20px;background:linear-gradient(135deg,#20b5a7,#4d8ef5);display:grid;place-items:center;font-size:31px;margin:6px 0 12px}.assistant p{font-size:13px;color:#e1f3f2}.assistant button{background:white;color:#13515a;border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:15px}.habit{display:flex;justify-content:space-between;gap:8px}.ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) 0 82%,#edf0f6 82%);position:relative;font-weight:800;font-size:12px}.ring:before{content:"";position:absolute;inset:7px;background:white;border-radius:50%}.ring span{position:relative}.activity{font-size:12px;padding:9px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.footer-note{text-align:center;color:#98a0b2;font-size:11px;padding:25px}
+.mobile-menu{display:none;background:none;font-size:22px;color:var(--navy)}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr 1fr}.assistant{grid-column:span 2}.bottom-grid{grid-template-columns:1fr 1fr}.bottom-grid .card:last-child{grid-column:span 2}}
+@media(max-width:720px){.app{display:block}.sidebar{display:none;position:fixed;z-index:10;inset:0 auto 0 0;width:270px;overflow:auto}.sidebar.open{display:flex}.topbar{height:62px;padding:0 14px}.mobile-menu{display:block}.search{font-size:12px;padding:9px}.top-actions{gap:8px}.top-actions .pill{display:none}.content{padding:15px 13px 30px}.hero{padding:23px 20px;min-height:205px}.hero-art{width:75px;height:75px;font-size:32px;border-radius:18px}.hero p{font-size:13px}.stats{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px;border-radius:16px}.stat{gap:8px}.bubble{width:35px;height:35px;font-size:16px}.stat strong{font-size:17px}.stat span{font-size:10px}.grid,.bottom-grid{grid-template-columns:1fr}.assistant,.bottom-grid .card:last-child{grid-column:auto}.section-head{margin-top:20px}.hero h2{font-size:25px}.top-actions .avatar{width:32px;height:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">✦</div><h1>CHAYIL</h1><p>LIFE & WISDOM PLANNER</p></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-name="Accueil"><span class="ico">⌂</span>Accueil</button>
+  <button data-name="Agenda"><span class="ico">▦</span>Mon agenda</button>
+  <button data-name="Tâches"><span class="ico">✓</span>Mes tâches</button>
+  <button data-name="Habitudes"><span class="ico">⌁</span>Habitudes</button>
+  <button data-name="Objectifs"><span class="ico">◎</span>Objectifs</button>
+  <button data-name="Finances"><span class="ico">◉</span>Finances</button>
+  <button data-name="Ma vie avec Dieu"><span class="ico">✧</span>Ma vie avec Dieu</button>
+  <button data-name="Projets"><span class="ico">▣</span>Mes projets</button>
+  <button data-name="Communauté"><span class="ico">♧</span>Communauté</button>
+  <button data-name="Vision Board"><span class="ico">▧</span>Vision Board</button>
+  <button data-name="Bibliothèque"><span class="ico">▤</span>Bibliothèque</button>
+  <button data-name="AÏDEN"><span class="ico">✺</span>AÏDEN</button>
+  <small>Mon espace</small>
+  <button data-name="Profil"><span class="ico">◉</span>Profil</button>
+  <button data-name="Paramètres"><span class="ico">⚙</span>Paramètres</button>
+  <button data-name="Centre d'aide"><span class="ico">?</span>Centre d'aide</button>
+ </nav>
+ <div class="sidebar-foot">Organiser sa vie avec sagesse,<br>vivre avec intention.</div>
+</aside>
+<main>
+ <header class="topbar"><button class="mobile-menu" id="menu">☰</button><div class="search">⌕ &nbsp; Rechercher dans CHAYIL...</div><div class="top-actions"><button class="pill">FR⌄</button><button class="pill">♧ 3</button><div class="avatar">JL</div><strong style="font-size:13px">Mon espace⌄</strong></div></header>
+ <div class="content">
+  <section class="hero"><div class="hero-copy"><div class="eyebrow">Life & Wisdom Planner</div><h2>Bienvenue dans ton espace CHAYIL.</h2><p>Organise tes priorités, fais grandir tes projets et avance avec intention.</p><button class="primary" onclick="notice('Ton parcours de bienvenue arrive bientôt.')">Commencer mon parcours&nbsp; →</button></div><div class="hero-art">✦</div></section>
+  <div class="section-head"><h3>Mon aperçu</h3><span class="muted">Lundi 28 décembre 2026</span></div>
+  <section class="stats">
+   <div class="card stat"><div class="bubble b-blue">▦</div><div><strong>5</strong><span>Événements à venir</span></div></div>
+   <div class="card stat"><div class="bubble b-teal">✓</div><div><strong>7</strong><span>Tâches en cours</span></div></div>
+   <div class="card stat"><div class="bubble b-violet">◎</div><div><strong>3</strong><span>Objectifs actifs</span></div></div>
+   <div class="card stat"><div class="bubble b-coral">◉</div><div><strong>125 000</strong><span>FCFA · Revenus du mois</span></div></div>
+   <div class="card stat"><div class="bubble b-navy">♧</div><div><strong>12</strong><span>Activités récentes</span></div></div>
+  </section>
+  <div class="section-head"><h3>Mon espace au quotidien</h3><span class="muted">Vue d'ensemble</span></div>
+  <section class="grid">
+   <div class="card"><div class="card-title"><h3>Ma progression</h3><button class="link" onclick="notice('Détails de progression')">Détails →</button></div><div class="muted">Avancement de mes domaines</div>
+    <div class="progress-row"><span class="progress-label">Objectifs</span><div class="bar"><i style="width:72%"></i></div><span class="pct">72%</span></div>
+    <div class="progress-row"><span class="progress-label">Habitudes</span><div class="bar"><i style="width:84%;background:linear-gradient(90deg,var(--teal),#70d4bd)"></i></div><span class="pct">84%</span></div>
+    <div class="progress-row"><span class="progress-label">Projets</span><div class="bar"><i style="width:46%;background:linear-gradient(90deg,var(--violet),#a48cf1)"></i></div><span class="pct">46%</span></div>
+    <div class="progress-row"><span class="progress-label">Organisation</span><div class="bar"><i style="width:65%;background:linear-gradient(90deg,var(--coral),#ffb39f)"></i></div><span class="pct">65%</span></div>
+   </div>
+   <div class="card"><div class="card-title"><h3>Mon calendrier</h3><button class="link" onclick="notice('Calendrier complet')">Voir tout →</button></div><div class="calendar-head"><button class="link">‹</button><strong>Décembre 2026</strong><button class="link">›</button></div><div class="calendar" id="calendar"></div></div>
+   <div class="card"><div class="card-title"><h3>Mes priorités</h3><button class="link" onclick="notice('Toutes les tâches')">Voir tout →</button></div>
+    <div class="task"><span class="check"></span>Finaliser mon plan de semaine<span class="tag">Aujourd'hui</span></div>
+    <div class="task"><span class="check"></span>Préparer mon prochain projet<span class="tag">Aujourd'hui</span></div>
+    <div class="task"><span class="check"></span>Mettre à jour mon budget<span class="tag blue">Demain</span></div>
+    <div class="task"><span class="check"></span>Lire et prendre des notes<span class="tag blue">Demain</span></div>
+   </div>
+   <div class="card assistant"><div class="card-title"><h3>✺ AÏDEN</h3><span class="muted">Assistant intelligent</span></div><div class="assistant-bot">✧</div><p>Bonjour ! Je peux t'aider à clarifier tes priorités et à avancer à ton rythme.</p><button onclick="notice('La connexion à AÏDEN sera intégrée dans la version fonctionnelle.')">Discuter avec AÏDEN →</button></div>
+  </section>
+  <section class="bottom-grid">
+   <div class="card"><div class="card-title"><h3>Mes habitudes</h3><button class="link" onclick="notice('Suivi des habitudes')">Voir plus →</button></div><div class="habit"><div><div class="ring"><span>82%</span></div><div class="muted" style="text-align:center;margin-top:7px">Routine</div></div><div><div class="ring" style="background:conic-gradient(var(--violet) 0 68%,#edf0f6 68%)"><span>68%</span></div><div class="muted" style="text-align:center;margin-top:7px">Lecture</div></div><div><div class="ring" style="background:conic-gradient(var(--coral) 0 90%,#edf0f6 90%)"><span>90%</span></div><div class="muted" style="text-align:center;margin-top:7px">Bien-être</div></div></div></div>
+   <div class="card"><div class="card-title"><h3>Ma santé financière</h3><button class="link" onclick="notice('Espace finances')">Voir plus →</button></div><div style="display:flex;align-items:center;gap:17px"><div style="width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--teal) 0 42%,var(--blue) 42% 72%,var(--violet) 72% 88%,#edf0f6 88%)"></div><div style="font-size:12px;line-height:2">● Revenus : 125 000 FCFA<br><span style="color:var(--coral)">●</span> Dépenses : 98 000 FCFA<br><strong>Solde : 27 000 FCFA</strong></div></div></div>
+   <div class="card"><div class="card-title"><h3>Activité récente</h3><button class="link" onclick="notice('Historique des activités')">Historique →</button></div><div class="activity">✓ &nbsp; Objectif hebdomadaire mis à jour</div><div class="activity">✦ &nbsp; Nouvelle note ajoutée</div><div class="activity">◎ &nbsp; Projet personnel en progression</div></div>
+  </section>
+  <div class="footer-note">Maquette de conception CHAYIL · Données fictives · Les services connectés seront développés séparément.</div>
+ </div>
+</main>
+</div>
+<script>
+function notice(msg){alert(msg)}
+const cal=document.getElementById('calendar');
+['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].forEach(x=>{let e=document.createElement('span');e.textContent=x;e.style.fontWeight='700';cal.appendChild(e)});
+for(let i=30;i<=31;i++){let e=document.createElement('span');e.className='day';e.textContent=i; e.style.color='#aab1c0';cal.appendChild(e)}
+for(let i=1;i<=31;i++){let e=document.createElement('span');e.className='day'+(i===28?' today':([3,10,16,22].includes(i)?' event':''));e.textContent=i;cal.appendChild(e)}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.name!=='Accueil')notice('Espace « '+b.dataset.name+' » : écran de démonstration. Les fonctionnalités seront développées progressivement.');if(innerWidth<=720)document.getElementById('sidebar').classList.remove('open')}));
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+</script>
+</body>
+</html>
