@@ -779,3 +779,1576 @@ document.getElementById("sidebar").classList.toggle("open");
 
 </body>
 </html>
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3f">
+<title>CHAYIL – Life & Wisdom Planner</title>
+
+<style>
+:root {
+  --navy: #101b3f;
+  --blue: #315efb;
+  --electric: #5578ff;
+  --turquoise: #21c6c8;
+  --purple: #8064e8;
+  --coral: #ff786f;
+  --background: #f4f6fb;
+  --white: #ffffff;
+  --text: #202944;
+  --muted: #7c8499;
+  --border: #e7eaf2;
+  --shadow: 0 8px 30px rgba(22, 35, 75, .07);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* MENU LATÉRAL */
+
+.sidebar {
+  width: 250px;
+  background: var(--navy);
+  color: white;
+  padding: 25px 16px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 5px 12px;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  margin-top: 5px;
+  color: #b8c8ff;
+}
+
+.menu-title {
+  color: #8494c2;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin: 30px 12px 12px;
+  letter-spacing: 1.5px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin: 4px 0;
+  border-radius: 10px;
+  color: #dce4ff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: linear-gradient(100deg, #315efb, #6659df);
+  color: white;
+}
+
+/* CONTENU PRINCIPAL */
+
+.main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  min-width: 0;
+  padding: 25px 32px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.topbar h2 {
+  font-size: 23px;
+}
+
+.topbar p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-button {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 10px;
+  padding: 10px 13px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+/* CARTES */
+
+.welcome {
+  background: linear-gradient(115deg, #172956, #315efb, #6659df);
+  color: white;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #e3eaff;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 28px 0 16px;
+  gap: 12px;
+}
+
+.section-heading h3 {
+  font-size: 17px;
+}
+
+.section-heading a {
+  color: var(--blue);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.stat-card h3 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* GRILLES */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel h3 {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.primary-btn {
+  border: none;
+  border-radius: 9px;
+  background: var(--blue);
+  color: white;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.primary-btn:hover {
+  background: #244bd0;
+}
+
+.secondary-btn {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  padding: 10px 15px;
+}
+
+/* FORMULAIRES */
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  outline: none;
+  background: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--blue);
+}
+
+/* SECTIONS */
+
+.page-section {
+  display: none;
+}
+
+.page-section.active {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 20px;
+  background: #edf0f7;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--blue), var(--turquoise));
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  background: #f8f9fc;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.list-item button {
+  border: none;
+  background: transparent;
+  color: var(--coral);
+}
+
+/* RESPONSIVE */
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: white;
+  font-size: 22px;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+
+@media (max-width: 1050px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: .25s;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    padding: 22px;
+  }
+
+  .welcome h1 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 430px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h3 {
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">
+    CHAYIL
+    <small>LIFE & WISDOM PLANNER</small>
+  </div>
+
+  <div class="menu-title">Espace personnel</div>
+
+  <a href="#" class="nav-link active" data-page="dashboard">🏠 Tableau de bord</a>
+  <a href="#" class="nav-link" data-page="calendar">📅 Calendrier</a>
+  <a href="#" class="nav-link" data-page="tasks">✓ Mes tâches</a>
+  <a href="#" class="nav-link" data-page="goals">🎯 Mes objectifs</a>
+  <a href="#" class="nav-link" data-page="habits">🌱 Mes habitudes</a>
+  <a href="#" class="nav-link" data-page="notes">📝 Notes & Journal</a>
+
+  <div class="menu-title">Ma vie</div>
+
+  <a href="#" class="nav-link" data-page="spiritual">🙏 Ma vie avec Dieu</a>
+  <a href="#" class="nav-link" data-page="finance">💰 Finances</a>
+  <a href="#" class="nav-link" data-page="projects">🚀 Projets</a>
+
+  <div class="menu-title">Communauté</div>
+
+  <a href="#" class="nav-link" data-page="challenges">🏆 Challenges</a>
+  <a href="#" class="nav-link" data-page="community">👥 Communauté</a>
+  <a href="#" class="nav-link" data-page="academy">🎓 CHAYIL Academy</a>
+
+  <div class="menu-title">Compte</div>
+
+  <a href="#" class="nav-link" data-page="profile">⚙️ Mon profil</a>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <div>
+      <h2>Mon espace CHAYIL</h2>
+      <p id="currentDate">Organiser sa vie avec sagesse.</p>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button class="icon-button" title="Notifications">🔔</button>
+    <div class="avatar" id="userAvatar">C</div>
+  </div>
+
+</header>
+
+<div id="appContent">
+
+<section id="dashboard" class="page-section active">
+
+  <div class="welcome">
+    <h1>Bienvenue dans ton espace CHAYIL ✨</h1>
+    <p>
+      Organiser sa vie avec sagesse, vivre avec intention.
+      Chaque jour est une nouvelle occasion de progresser.
+    </p>
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e9efff;">✓</div>
+      <h3 id="taskCount">0</h3>
+      <p>Tâches enregistrées</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e3f9f5;">🎯</div>
+      <h3 id="goalCount">0</h3>
+      <p>Objectifs personnels</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#f0eaff;">📝</div>
+      <h3 id="noteCount">0</h3>
+      <p>Notes personnelles</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fff0ed;">🌱</div>
+      <h3>0%</h3>
+      <p>Progression générale</p>
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <h3>Mon organisation</h3>
+  </div>
+
+  <div class="content-grid">
+
+    <div class="panel">
+      <h3>Mes tâches récentes</h3>
+      <div id="dashboardTasks" class="empty-state">
+        Tu n'as pas encore enregistré de tâche.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Mes objectifs</h3>
+      <div id="dashboardGoals" class="empty-state">
+        Tes objectifs apparaîtront ici.
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FIN DE LA PARTIE 1 -->
+<section id="tasks" class="page-section">
+
+  <div class="section-heading">
+    <h3>Mes tâches</h3>
+    <button class="primary-btn" onclick="showForm('taskForm')">+ Ajouter une tâche</button>
+  </div>
+
+  <div class="panel hidden" id="taskForm">
+    <h3>Nouvelle tâche</h3>
+    <div class="form-group">
+      <label>Nom de la tâche</label>
+      <input id="taskTitle" placeholder="Ex. Réviser mon cours">
+    </div>
+    <div class="form-group">
+      <label>Date limite</label>
+      <input id="taskDate" type="date">
+    </div>
+    <div class="form-group">
+      <label>Priorité</label>
+      <select id="taskPriority">
+        <option value="Normale">Normale</option>
+        <option value="Importante">Importante</option>
+        <option value="Urgente">Urgente</option>
+      </select>
+    </div>
+    <button class="primary-btn" onclick="saveTask()">Enregistrer</button>
+    <button class="secondary-btn" onclick="hideForm('taskForm')">Annuler</button>
+  </div>
+
+  <div class="panel">
+    <h3>Ma liste de tâches</h3>
+    <div id="taskList" class="item-list">
+      <div class="empty-state">Aucune tâche pour le moment.</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="goals" class="page-section">
+
+  <div class="section-heading">
+    <h3>Mes objectifs</h3>
+    <button class="primary-btn" onclick="showForm('goalForm')">+ Ajouter un objectif</button>
+  </div>
+
+  <div class="panel hidden" id="goalForm">
+    <h3>Créer un objectif</h3>
+    <div class="form-group">
+      <label>Mon objectif</label>
+      <input id="goalTitle" placeholder="Ex. Obtenir mon diplôme">
+    </div>
+    <div class="form-group">
+      <label>Catégorie</label>
+      <select id="goalCategory">
+        <option>Personnel</option>
+        <option>Spirituel</option>
+        <option>Académique</option>
+        <option>Professionnel</option>
+        <option>Financier</option>
+        <option>Projet</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Progression (%)</label>
+      <input id="goalProgress" type="number" min="0" max="100" value="0">
+    </div>
+    <button class="primary-btn" onclick="saveGoal()">Enregistrer</button>
+    <button class="secondary-btn" onclick="hideForm('goalForm')">Annuler</button>
+  </div>
+
+  <div class="panel">
+    <h3>Mon évolution</h3>
+    <div id="goalList" class="item-list">
+      <div class="empty-state">Tes objectifs apparaîtront ici.</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="notes" class="page-section">
+
+  <div class="section-heading">
+    <h3>Notes & Journal personnel</h3>
+    <button class="primary-btn" onclick="showForm('noteForm')">+ Nouvelle note</button>
+  </div>
+
+  <div class="panel hidden" id="noteForm">
+    <h3>Écrire une note</h3>
+    <div class="form-group">
+      <label>Titre</label>
+      <input id="noteTitle" placeholder="Titre de ma note">
+    </div>
+    <div class="form-group">
+      <label>Mon contenu</label>
+      <textarea id="noteContent" rows="6" placeholder="Écris librement tes pensées..."></textarea>
+    </div>
+    <button class="primary-btn" onclick="saveNote()">Enregistrer</button>
+    <button class="secondary-btn" onclick="hideForm('noteForm')">Annuler</button>
+  </div>
+
+  <div class="panel">
+    <h3>Mes notes enregistrées</h3>
+    <div id="noteList" class="item-list">
+      <div class="empty-state">Tu n'as pas encore de note.</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="profile" class="page-section">
+
+  <div class="section-heading">
+    <h3>Mon profil</h3>
+  </div>
+
+  <div class="panel">
+    <h3>Mes informations personnelles</h3>
+    <div class="form-group">
+      <label>Nom affiché</label>
+      <input id="profileName" placeholder="Ton nom">
+    </div>
+    <div class="form-group">
+      <label>Langue</label>
+      <select id="profileLanguage">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Fuseau horaire</label>
+      <input id="profileTimezone" value="Africa/Douala">
+    </div>
+    <button class="primary-btn" onclick="saveProfile()">Enregistrer mon profil</button>
+  </div>
+
+</section>
+
+<!-- Les autres rubriques seront progressivement activées -->
+
+<section id="calendar" class="page-section">
+  <div class="panel">
+    <h3>Mon calendrier</h3>
+    <div class="empty-state">
+      Le calendrier sera développé dans une prochaine étape.
+    </div>
+  </div>
+</section>
+
+<section id="habits" class="page-section">
+  <div class="panel">
+    <h3>Mes habitudes</h3>
+    <div class="empty-state">
+      Le suivi des habitudes sera développé dans une prochaine étape.
+    </div>
+  </div>
+</section>
+
+<section id="spiritual" class="page-section">
+  <div class="panel">
+    <h3>Ma vie avec Dieu</h3>
+    <div class="empty-state">
+      Un espace pour la gratitude, la méditation biblique et les réflexions personnelles.
+    </div>
+  </div>
+</section>
+
+<section id="finance" class="page-section">
+  <div class="panel">
+    <h3>Mes finances</h3>
+    <div class="empty-state">
+      Le suivi financier sera développé dans une prochaine étape.
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="page-section">
+  <div class="panel">
+    <h3>Mes projets</h3>
+    <div class="empty-state">
+      La gestion des projets sera développée dans une prochaine étape.
+    </div>
+  </div>
+</section>
+
+<section id="challenges" class="page-section">
+  <div class="panel">
+    <h3>CHAYIL Challenges</h3>
+    <div class="empty-state">
+      Les challenges seront développés dans une prochaine étape.
+    </div>
+  </div>
+</section>
+
+<section id="community" class="page-section">
+  <div class="panel">
+    <h3>Ma communauté</h3>
+    <div class="empty-state">
+      Les espaces communautaires seront développés dans une prochaine étape.
+    </div>
+  </div>
+</section>
+
+<section id="academy" class="page-section">
+  <div class="panel">
+    <h3>CHAYIL Academy</h3>
+    <div class="empty-state">
+      Les formations seront développées dans une prochaine étape.
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- FIN DE LA PARTIE 2 -->
+<!-- PARTIE 3/3 : AUTHENTIFICATION ET FONCTIONNALITÉS -->
+
+<style>
+#authScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #101b3f, #315efb, #8064e8);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.auth-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.auth-card h2 {
+  color: #101b3f;
+  margin-bottom: 8px;
+}
+
+.auth-card p {
+  color: #7c8499;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e7eaf2;
+  border-radius: 9px;
+  margin: 6px 0 13px;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  margin-top: 9px;
+  background: #315efb;
+  color: white;
+  font-weight: bold;
+}
+
+.auth-card .auth-secondary {
+  background: #f0f2f8;
+  color: #202944;
+}
+
+.auth-link {
+  display: block;
+  color: #315efb;
+  text-align: center;
+  font-size: 13px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.password-field input {
+  flex: 1;
+  min-width: 0;
+}
+
+.password-toggle {
+  width: auto !important;
+  margin: 6px 0 13px !important;
+  padding: 11px !important;
+  background: #f0f2f8 !important;
+  color: #202944 !important;
+}
+
+.auth-message {
+  font-size: 13px;
+  margin-top: 12px;
+  color: #315efb;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+</style>
+
+<div id="authScreen">
+  <div class="auth-card">
+
+    <h2>CHAYIL</h2>
+    <p>Organiser sa vie avec sagesse, vivre avec intention.</p>
+
+    <div id="loginForm">
+      <h3>Bienvenue !</h3>
+
+      <input id="loginEmail" type="email"
+        placeholder="Adresse e-mail" autocomplete="email">
+
+      <div class="password-field">
+        <input id="loginPassword" type="password"
+          placeholder="Mot de passe" autocomplete="current-password">
+        <button type="button" class="password-toggle"
+          onclick="togglePassword('loginPassword',this)">Afficher</button>
+      </div>
+
+      <button type="button" onclick="login()">Se connecter</button>
+
+      <button type="button" class="auth-secondary"
+        onclick="googleLogin()">Continuer avec Google</button>
+
+      <span class="auth-link" onclick="showAuthForm('signupForm')">
+        Créer un compte
+      </span>
+
+      <span class="auth-link" onclick="showAuthForm('forgotForm')">
+        Mot de passe oublié ?
+      </span>
+    </div>
+
+    <div id="signupForm" class="hidden">
+      <h3>Créer mon compte</h3>
+
+      <input id="signupName" type="text"
+        placeholder="Nom complet" autocomplete="name">
+
+      <input id="signupEmail" type="email"
+        placeholder="Adresse e-mail" autocomplete="email">
+
+      <div class="password-field">
+        <input id="signupPassword" type="password"
+          placeholder="Créer un mot de passe" autocomplete="new-password">
+        <button type="button" class="password-toggle"
+          onclick="togglePassword('signupPassword',this)">Afficher</button>
+      </div>
+
+      <button type="button" onclick="signup()">Créer mon compte</button>
+
+      <span class="auth-link" onclick="showAuthForm('loginForm')">
+        J'ai déjà un compte
+      </span>
+    </div>
+
+    <div id="forgotForm" class="hidden">
+      <h3>Réinitialiser mon mot de passe</h3>
+      <input id="forgotEmail" type="email"
+        placeholder="Ton adresse e-mail">
+      <button type="button" onclick="sendResetLink()">
+        Recevoir le lien
+      </button>
+      <span class="auth-link" onclick="showAuthForm('loginForm')">
+        Retour à la connexion
+      </span>
+    </div>
+
+    <div id="newPasswordForm" class="hidden">
+      <h3>Nouveau mot de passe</h3>
+      <div class="password-field">
+        <input id="newPassword" type="password"
+          placeholder="Nouveau mot de passe">
+        <button type="button" class="password-toggle"
+          onclick="togglePassword('newPassword',this)">Afficher</button>
+      </div>
+      <button type="button" onclick="updatePassword()">
+        Enregistrer le nouveau mot de passe
+      </button>
+    </div>
+
+    <div id="authMessage" class="auth-message" role="status"></div>
+
+  </div>
+</div>
+
+<div id="appMessage"
+  style="position:fixed;bottom:15px;right:15px;z-index:5000;
+  background:#101b3f;color:white;padding:12px 18px;
+  border-radius:10px;display:none;font-size:13px;">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* CONFIGURATION SUPABASE */
+
+const SUPABASE_URL = "https://gczjxvsplhwsllwjmshc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MV4UDaJK8cf-E8zd9lsBHQ_SzpWreGA";
+
+let db = null;
+let currentUser = null;
+
+/* INITIALISATION */
+
+if (!window.supabase) {
+  document.getElementById("authMessage").textContent =
+    "Impossible de charger le service de connexion. Vérifie ta connexion Internet.";
+} else if (SUPABASE_KEY === "COLLE_ICI_TA_PUBLISHABLE_KEY") {
+  document.getElementById("authMessage").textContent =
+    "La configuration Supabase est incomplète.";
+} else {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}
+
+/* OUTILS D'AFFICHAGE */
+
+function showMessage(message) {
+  const box = document.getElementById("appMessage");
+  box.textContent = message;
+  box.style.display = "block";
+
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 3500);
+}
+
+function authMessage(message) {
+  document.getElementById("authMessage").textContent = message;
+}
+
+function showAuthForm(formId) {
+  ["loginForm", "signupForm", "forgotForm", "newPasswordForm"]
+    .forEach(id => document.getElementById(id).classList.add("hidden"));
+
+  document.getElementById(formId).classList.remove("hidden");
+  authMessage("");
+}
+
+function togglePassword(inputId, button) {
+  const input = document.getElementById(inputId);
+  input.type = input.type === "password" ? "text" : "password";
+  button.textContent = input.type === "password" ? "Afficher" : "Masquer";
+}
+
+/* INSCRIPTION */
+
+async function signup() {
+  if (!db) return authMessage("Service de connexion indisponible.");
+
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  if (!name || !email || !password) {
+    return authMessage("Remplis tous les champs.");
+  }
+
+  if (password.length < 8) {
+    return authMessage("Le mot de passe doit contenir au moins 8 caractères.");
+  }
+
+  authMessage("Création du compte en cours...");
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name }
+    }
+  });
+
+  if (error) return authMessage(error.message);
+
+  if (data.session && data.user) {
+    await enterApp(data.user);
+  } else {
+    authMessage(
+      "Compte créé. Si aucune session ne s'ouvre, vérifie que la confirmation obligatoire des e-mails est désactivée dans Supabase."
+    );
+  }
+}
+
+/* CONNEXION */
+
+async function login() {
+  if (!db) return authMessage("Service de connexion indisponible.");
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    return authMessage("Entre ton adresse e-mail et ton mot de passe.");
+  }
+
+  authMessage("Connexion en cours...");
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) return authMessage(error.message);
+
+  await enterApp(data.user);
+}
+
+/* CONNEXION GOOGLE */
+
+async function googleLogin() {
+  if (!db) return authMessage("Service de connexion indisponible.");
+
+  const { error } = await db.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin
+    }
+  });
+
+  if (error) authMessage(error.message);
+}
+
+/* MOT DE PASSE OUBLIÉ */
+
+async function sendResetLink() {
+  if (!db) return authMessage("Service de connexion indisponible.");
+
+  const email = document.getElementById("forgotEmail").value.trim();
+
+  if (!email) return authMessage("Entre ton adresse e-mail.");
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  if (error) return authMessage(error.message);
+
+  authMessage("Si cette adresse correspond à un compte, un lien de réinitialisation sera envoyé.");
+}
+
+async function updatePassword() {
+  if (!db) return authMessage("Service de connexion indisponible.");
+
+  const password = document.getElementById("newPassword").value;
+
+  if (password.length < 8) {
+    return authMessage("Choisis un mot de passe d'au moins 8 caractères.");
+  }
+
+  const { error } = await db.auth.updateUser({ password });
+
+  if (error) return authMessage(error.message);
+
+  authMessage("Mot de passe modifié avec succès.");
+  showAuthForm("loginForm");
+}
+
+/* DÉTECTION DU RETOUR DE RÉINITIALISATION */
+
+if (db) {
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      document.getElementById("authScreen").classList.remove("hidden");
+      showAuthForm("newPasswordForm");
+    }
+
+    if (event === "SIGNED_OUT") {
+      currentUser = null;
+      document.getElementById("authScreen").classList.remove("hidden");
+    }
+  });
+}
+
+/* OUVERTURE DE L'ESPACE */
+
+async function enterApp(user) {
+  if (!user) return;
+
+  currentUser = user;
+
+  document.getElementById("authScreen").classList.add("hidden");
+
+  const name =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    user.email?.split("@")[0] ||
+    "Utilisateur";
+
+  document.getElementById("userAvatar").textContent =
+    name.charAt(0).toUpperCase();
+
+  document.getElementById("profileName").value = name;
+
+  await loadProfile();
+  await loadTasks();
+  await loadGoals();
+  await loadNotes();
+
+  showMessage("Bienvenue dans ton espace CHAYIL !");
+}
+
+/* RESTAURATION DE SESSION */
+
+async function restoreSession() {
+  if (!db) return;
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    authMessage(error.message);
+    return;
+  }
+
+  if (data.session?.user) {
+    await enterApp(data.session.user);
+  }
+}
+
+restoreSession();
+
+/* DÉCONNEXION */
+
+async function logout() {
+  if (!db) return;
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  document.getElementById("authScreen").classList.remove("hidden");
+  showAuthForm("loginForm");
+}
+
+const logoutButton = document.createElement("button");
+logoutButton.textContent = "Déconnexion";
+logoutButton.className = "secondary-btn";
+logoutButton.onclick = logout;
+document.querySelector(".top-actions").appendChild(logoutButton);
+
+/* NAVIGATION */
+
+document.querySelectorAll(".nav-link").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+
+    const page = link.dataset.page;
+
+    document.querySelectorAll(".nav-link")
+      .forEach(item => item.classList.remove("active"));
+
+    link.classList.add("active");
+
+    document.querySelectorAll(".page-section")
+      .forEach(section => section.classList.remove("active"));
+
+    const target = document.getElementById(page);
+
+    if (target) target.classList.add("active");
+
+    document.getElementById("sidebar").classList.remove("open");
+  });
+});
+
+/* MENU MOBILE */
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+/* DATE DU JOUR */
+
+function updateDate() {
+  const date = new Date();
+
+  document.getElementById("currentDate").textContent =
+    date.toLocaleDateString("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+
+updateDate();
+
+/* FORMULAIRES */
+
+function showForm(id) {
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function hideForm(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+/* TÂCHES */
+
+async function saveTask() {
+  if (!currentUser) return;
+
+  const title = document.getElementById("taskTitle").value.trim();
+  const dueDate = document.getElementById("taskDate").value;
+  const priority = document.getElementById("taskPriority").value;
+
+  if (!title) return showMessage("Entre le nom de ta tâche.");
+
+  const { error } = await db.from("chayil_tasks").insert({
+    user_id: currentUser.id,
+    title,
+    due_date: dueDate || null,
+    priority,
+    is_done: false
+  });
+
+  if (error) return showMessage(error.message);
+
+  document.getElementById("taskTitle").value = "";
+  document.getElementById("taskDate").value = "";
+  hideForm("taskForm");
+
+  await loadTasks();
+  showMessage("Tâche enregistrée.");
+}
+
+async function loadTasks() {
+  if (!currentUser) return;
+
+  const { data, error } = await db
+    .from("chayil_tasks")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) return showMessage(error.message);
+
+  const list = document.getElementById("taskList");
+  const dashboard = document.getElementById("dashboardTasks");
+
+  document.getElementById("taskCount").textContent = data.length;
+
+  if (!data.length) {
+    list.innerHTML = '<div class="empty-state">Aucune tâche pour le moment.</div>';
+    dashboard.innerHTML = "Tu n'as pas encore enregistré de tâche.";
+    return;
+  }
+
+  list.innerHTML = "";
+  dashboard.innerHTML = "";
+
+  data.forEach(task => {
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const label = document.createElement("span");
+    label.textContent =
+      (task.is_done ? "✓ " : "○ ") +
+      task.title +
+      " — " + (task.priority || "Normale");
+
+    const actions = document.createElement("span");
+
+    const done = document.createElement("button");
+    done.textContent = task.is_done ? "Annuler" : "Terminer";
+    done.onclick = () => toggleTask(task.id, !task.is_done);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Supprimer";
+    remove.onclick = () => deleteTask(task.id);
+
+    actions.append(done, remove);
+    item.append(label, actions);
+    list.appendChild(item);
+
+    if (dashboard.children.length < 5) {
+      const dashItem = document.createElement("div");
+      dashItem.className = "list-item";
+      dashItem.textContent = (task.is_done ? "✓ " : "○ ") + task.title;
+      dashboard.appendChild(dashItem);
+    }
+  });
+}
+
+async function toggleTask(id, isDone) {
+  const { error } = await db
+    .from("chayil_tasks")
+    .update({ is_done: isDone })
+    .eq("id", id)
+    .eq("user_id", currentUser.id);
+
+  if (error) return showMessage(error.message);
+
+  await loadTasks();
+}
+
+async function deleteTask(id) {
+  if (!confirm("Supprimer cette tâche ?")) return;
+
+  const { error } = await db
+    .from("chayil_tasks")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", currentUser.id);
+
+  if (error) return showMessage(error.message);
+
+  await loadTasks();
+  showMessage("Tâche supprimée.");
+}
+
+/* OBJECTIFS */
+
+async function saveGoal() {
+  if (!currentUser) return;
+
+  const title = document.getElementById("goalTitle").value.trim();
+  const category = document.getElementById("goalCategory").value;
+  const progress = Number(document.getElementById("goalProgress").value);
+
+  if (!title) return showMessage("Entre le nom de ton objectif.");
+
+  if (!Number.isFinite(progress) || progress < 0 || progress > 100) {
+    return showMessage("La progression doit être comprise entre 0 et 100.");
+  }
+
+  const { error } = await db.from("chayil_goals").insert({
+    user_id: currentUser.id,
+    title,
+    category,
+    progress
+  });
+
+  if (error) return showMessage(error.message);
+
+  document.getElementById("goalTitle").value = "";
+  document.getElementById("goalProgress").value = "0";
+  hideForm("goalForm");
+
+  await loadGoals();
+  showMessage("Objectif enregistré.");
+}
+
+async function loadGoals() {
+  if (!currentUser) return;
+
+  const { data, error } = await db
+    .from("chayil_goals")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) return showMessage(error.message);
+
+  const list = document.getElementById("goalList");
+  const dashboard = document.getElementById("dashboardGoals");
+
+  document.getElementById("goalCount").textContent = data.length;
+
+  if (!data.length) {
+    list.innerHTML = '<div class="empty-state">Aucun objectif enregistré.</div>';
+    dashboard.innerHTML = "Tes objectifs apparaîtront ici.";
+    return;
+  }
+
+  list.innerHTML = "";
+  dashboard.innerHTML = "";
+
+  data.forEach(goal => {
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const content = document.createElement("div");
+    content.style.flex = "1";
+
+    const title = document.createElement("strong");
+    title.textContent = goal.title + " — " + goal.category;
+
+    const progress = document.createElement("div");
+    progress.className = "progress";
+
+    const bar = document.createElement("div");
+    bar.className = "progress-bar";
+    bar.style.width = goal.progress + "%";
+
+    progress.appendChild(bar);
+    content.append(title, progress);
+
+    const percent = document.createElement("span");
+    percent.textContent = goal.progress + "%";
+
+    const remove = document.createElement("button");
+    remove.textContent = "Supprimer";
+    remove.onclick = () => deleteGoal(goal.id);
+
+    item.append(content, percent, remove);
+    list.appendChild(item);
+
+    if (dashboard.children.length < 4) {
+      const dashItem = document.createElement("div");
+      dashItem.className = "list-item";
+      dashItem.textContent = goal.title + " — " + goal.progress + "%";
+      dashboard.appendChild(dashItem);
+    }
+  });
+}
+
+async function deleteGoal(id) {
+  if (!confirm("Supprimer cet objectif ?")) return;
+
+  const { error } = await db
+    .from("chayil_goals")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", currentUser.id);
+
+  if (error) return showMessage(error.message);
+
+  await loadGoals();
+  showMessage("Objectif supprimé.");
+}
+
+/* NOTES */
+
+async function saveNote() {
+  if (!currentUser) return;
+
+  const title = document.getElementById("noteTitle").value.trim();
+  const content = document.getElementById("noteContent").value.trim();
+
+  if (!title || !content) {
+    return showMessage("Ajoute un titre et un contenu.");
+  }
+
+  const { error } = await db.from("chayil_notes").insert({
+    user_id: currentUser.id,
+    title,
+    content
+  });
+
+  if (error) return showMessage(error.message);
+
+  document.getElementById("noteTitle").value = "";
+  document.getElementById("noteContent").value = "";
+  hideForm("noteForm");
+
+  await loadNotes();
+  showMessage("Note enregistrée.");
+}
+
+async function loadNotes() {
+  if (!currentUser) return;
+
+  const { data, error } = await db
+    .from("chayil_notes")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) return showMessage(error.message);
+
+  const list = document.getElementById("noteList");
+  document.getElementById("noteCount").textContent = data.length;
+
+  if (!data.length) {
+    list.innerHTML = '<div class="empty-state">Tu n’as pas encore de note.</div>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(note => {
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const content = document.createElement("div");
+    content.style.flex = "1";
+
+    const title = document.createElement("strong");
+    title.textContent = note.title;
+
+    const preview = document.createElement("p");
+    preview.textContent = note.content;
+    preview.style.color = "#7c8499";
+    preview.style.marginTop = "6px";
+
+    const remove = document.createElement("button");
+    remove.textContent = "Supprimer";
+    remove.onclick = () => deleteNote(note.id);
+
+    content.append(title, preview);
+    item.append(content, remove);
+    list.appendChild(item);
+  });
+}
+
+async function deleteNote(id) {
+  if (!confirm("Supprimer cette note ?")) return;
+
+  const { error } = await db
+    .from("chayil_notes")
+    .delet
